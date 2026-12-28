@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://gezcn.com/">
+  <title>Weiter zu gezcn.com · GEZCN</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+         background:#fcfaf6;color:#30291f;text-align:center;font:1rem/1.6 'Segoe UI',Arial,sans-serif}
+    main{max-width:36rem;padding:2rem 1rem}
+    p,h1{margin:0}
+    .brand{font-weight:600;letter-spacing:.28em;color:#8d5037}
+    h1{font:normal clamp(1.7rem,7vw,3rem)/1.2 Georgia,'Times New Roman',serif;margin:1.2rem 0 .75rem}
+    p{color:#675e53}
+    a{color:inherit;text-underline-offset:.25em;padding:.6rem .4rem;min-height:44px}
+    a:focus-visible{outline:3px solid #8d5037;outline-offset:3px}
+    #weiter{display:inline-block;margin:1.6rem 0 2rem;padding:.8rem 1.45rem;border-radius:2rem;
+            color:#fcfaf6;background:#263d33;font-weight:600;text-decoration:none}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .65rem;
+        border-top:1px solid #d8d0c4;padding-top:.7rem;font-size:.95rem}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand">GEZCN</p>
+    <h1>Weiter zu gezcn.com</h1>
+    <p>Falls sich die Seite nicht von selbst öffnet, tippe hier.</p>
+    <a id="weiter" href="https://gezcn.com/">Zur Website →</a>
+    <nav aria-label="Direkt zur Seite">
+      <a href="https://gezcn.com/kontakt.html">Kontakt</a>
+      <a href="https://gezcn.com/impressum.html">Impressum</a>
+      <a href="https://gezcn.com/datenschutz.html">Datenschutz</a>
+    </nav>
+  </main>
+  <script>
+    (() => {
+      // Only fixed portfolio destinations are allowed. Never forward a query string.
+      const pages = new Map([
+        ['/', '/'], ['/index.html', '/'], ['/index', '/'],
+        ['/kontakt', '/kontakt.html'], ['/kontakt/', '/kontakt.html'], ['/kontakt.html', '/kontakt.html'],
+        ['/impressum', '/impressum.html'], ['/impressum/', '/impressum.html'], ['/impressum.html', '/impressum.html'],
+        ['/datenschutz', '/datenschutz.html'], ['/datenschutz/', '/datenschutz.html'], ['/datenschutz.html', '/datenschutz.html']
+      ]);
+      let page = pages.get(location.pathname);
+      let anchor = '';
+      if (page === '/') {
+        if (location.hash === '#kontakt') page = '/kontakt.html';
+        if (location.hash === '#impressum') page = '/impressum.html';
+        if (location.hash === '#datenschutz') page = '/datenschutz.html';
+        if (location.hash === '#ideen') anchor = '#ideen';
+        if (location.hash === '#codes') anchor = '#codes';
+      }
+      if (page && location.hash === '#inhalt') anchor = '#inhalt';
+      if (page === '/kontakt.html' && location.hash === '#kontakt') anchor = '#kontakt';
+      const canonical = 'https://gezcn.com' + (page || '/');
+      const target = canonical + anchor;
+      document.querySelector('link[rel="canonical"]').href = canonical;
+      document.getElementById('weiter').href = target;
+      location.replace(target);
+    })();
+  </script>
+</body>
+</html>
